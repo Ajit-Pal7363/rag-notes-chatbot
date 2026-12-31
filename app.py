@@ -38,7 +38,6 @@ with st.sidebar:
     api_key = st.text_input(
         "Google (Gemini) API Key",
         type="password",
-        value=os.environ.get("GOOGLE_API_KEY", ""),
         help="Free — get one at aistudio.google.com/apikey"
     )
     if api_key:
