@@ -1,6 +1,6 @@
 """
 app.py
-------
+
 Streamlit UI for the RAG chatbot.
 
 Run with:
@@ -62,7 +62,7 @@ with st.sidebar:
                     with tempfile.NamedTemporaryFile(delete=False, suffix="_" + uploaded_file.name) as tmp:
                         tmp.write(uploaded_file.getvalue())
                         tmp_path = tmp.name
-                    engine.add_document(tmp_path)
+                    engine.add_document(tmp_path, display_name=uploaded_file.name)
                     os.unlink(tmp_path)
 
                 engine.build_index()
@@ -112,3 +112,4 @@ else:
                     })
                 except Exception as e:
                     st.error(f"Error: {e}")
+
