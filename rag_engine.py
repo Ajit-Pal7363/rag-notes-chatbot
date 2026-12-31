@@ -1,12 +1,12 @@
 """
 rag_engine.py
---------------
+
 Core RAG (Retrieval-Augmented Generation) logic:
 1. Load PDFs / text notes
 2. Split into chunks
 3. Create embeddings (local, free - sentence-transformers)
 4. Retrieve most relevant chunks for a question
-5. Send question + retrieved context to Claude to generate an answer
+5. Send question + retrieved context to Gemini to generate an answer
 """
 
 import os
@@ -15,7 +15,6 @@ import numpy as np
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 import google.generativeai as genai
-
 
 class RAGEngine:
     def __init__(self, embedding_model_name="all-MiniLM-L6-v2", chunk_size=500, chunk_overlap=50):
@@ -55,9 +54,9 @@ class RAGEngine:
         with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
             return f.read()
 
-    def add_document(self, filepath):
+    def add_document(self, filepath, display_name=None):
         """Load a file (PDF or text), chunk it, and add to the knowledge base."""
-        filename = os.path.basename(filepath)
+        filename = display_name or os.path.basename(filepath)
         ext = filepath.lower().split(".")[-1]
 
         if ext == "pdf":
@@ -125,7 +124,7 @@ class RAGEngine:
 
     # ---------- STEP 5: Generation ----------
 
-    def answer(self, query, top_k=4, model="gemini-3.6-flash"):
+    def answer(self, query, top_k=4, model="gemini-3.5-flash-lite"):
         """
         Full RAG pipeline: retrieve relevant chunks, then ask Gemini to answer
         using ONLY that retrieved context.
@@ -151,7 +150,6 @@ class RAGEngine:
 
         answer_text = response.text
         return answer_text, retrieved
-
 
 # ---------- Simple command-line test ----------
 if __name__ == "__main__":
